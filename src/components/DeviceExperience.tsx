@@ -24,6 +24,7 @@ import {
   shouldUseLegacyRecoveryForError,
   validateFirmwarePackageText,
 } from '@/lib/firmwareUpdateSafety';
+import { getRpmSliderStyle } from '@/lib/rpmSliderStyle';
 
 type SessionLogEntry = {
   message: string;
@@ -1163,7 +1164,7 @@ export default function DeviceExperience() {
                         handlePresetSpeedChange(animatedPresetWireMode, event.target.value)
                       }
                       className="audio-player__rpm-slider block w-full"
-                      style={{ '--rpm-progress': animatedPresetSpeedProgress } as CSSProperties}
+                      style={getRpmSliderStyle(animatedPresetSpeedProgress)}
                     />
                   </div>
                 )}

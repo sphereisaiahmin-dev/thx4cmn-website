@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 
 import { useWebPlayer } from '@/hooks/useWebPlayer';
 import { formatTime } from '@/lib/format';
+import { getRpmSliderStyle } from '@/lib/rpmSliderStyle';
 import { useUiStore } from '@/store/ui';
 
 const ARTIST_LABEL = 'thx4cmn';
@@ -435,7 +436,7 @@ export const AudioPlayer = () => {
               className="audio-player__rpm-slider"
               onChange={(event) => handlePlaybackRate(mapSliderToRate(Number(event.target.value)))}
               aria-label="Record RPM"
-              style={{ '--rpm-progress': rpmProgress } as CSSProperties}
+              style={getRpmSliderStyle(rpmProgress)}
             />
             <div className="audio-player__rpm-marks">
               <span>0.5</span>
