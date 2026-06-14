@@ -652,12 +652,17 @@
 
   .audio-player__rpm-slider {
     height: 32px;
+    background-color: transparent;
     background-size:
       100% 4px,
       100% 4px,
       100% 4px,
       220% 4px,
       100% 4px;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .audio-player__rpm-slider::-webkit-slider-runnable-track {
@@ -672,6 +677,7 @@
 
   .audio-player__rpm-slider::-moz-range-track {
     height: 32px;
+    background: transparent;
   }
 
   .audio-player__rpm-slider::-moz-range-thumb {
