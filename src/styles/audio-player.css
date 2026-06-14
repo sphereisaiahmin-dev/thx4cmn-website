@@ -592,9 +592,20 @@
 
   .audio-player__rpm-slider {
     height: 32px;
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        circle at calc(var(--rpm-progress) * 100%) 50%,
+        rgba(255, 80, 140, 0.55),
+        rgba(120, 180, 255, 0.3) 35%,
+        rgba(0, 0, 0, 0) 65%
+      ),
+      linear-gradient(90deg, rgba(10, 12, 20, 0.75), rgba(6, 8, 14, 0.75));
     background-size: 100% 4px, 100% 4px;
     background-position: center;
     background-repeat: no-repeat;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .audio-player__rpm-slider::-webkit-slider-runnable-track {
@@ -609,6 +620,7 @@
 
   .audio-player__rpm-slider::-moz-range-track {
     height: 32px;
+    background: transparent;
   }
 
   .audio-player__rpm-slider::-moz-range-thumb {

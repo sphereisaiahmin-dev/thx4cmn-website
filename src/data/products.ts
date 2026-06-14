@@ -35,7 +35,7 @@ export const products: Product[] = [
     name: 'Community Vol. 1',
     description:
       'The "Community" series is a thank you to all the producers, artists, and creators. A small free collection made to give back to the same space that helped shape our journey.',
-    contentsSummary: '15 files. 6 Breaks, 7 melodies & 2 oneshots',
+    contentsSummary: '23 files, 9 breaks, 9 melodies, and 5 oneshots.',
     type: 'digital',
     isReleased: true,
     purchaseStatus: 'available',
@@ -52,7 +52,7 @@ export const products: Product[] = [
     description:
       'The "Universe" series brings together ideas from across the THX4CMN team. With each producer contributing their own folder, style and approach, this collection was built to give creators more inspiration and more ways to create.',
     contentsSummary:
-      '154 files. 19 Melodies, 23 Instrument One Shots, 17 Drum Breaks, 68 Drum One Shots, 10 Perc Loops & 17 MIDI Drum Patterns.',
+      '154 files, 17 breaks, 19 melodies, 23 oneshots, 68 drumshots, 10 perc loops, and 17 midi drum patterns.',
     type: 'digital',
     isReleased: true,
     purchaseStatus: 'coming-soon',
