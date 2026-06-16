@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 import { modelUrlsByProductId } from '@/components/productModelUrls';
 import type { Product } from '@/data/products';
+import { trackAddToCart } from '@/lib/commerceAnalyticsClient';
 import {
   getProductPriceLabel,
   getPurchaseActionLabel,
@@ -69,6 +70,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       currency: product.currency,
       quantity: 1,
       type: product.type,
+    });
+    trackAddToCart({
+      productId: product.id,
+      quantity: 1,
+      source: 'product_card',
     });
   };
 

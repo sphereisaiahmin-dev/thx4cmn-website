@@ -32,6 +32,7 @@ import {
   scaleByModelUrl,
 } from '@/components/productModelPresentation';
 import type { Product } from '@/data/products';
+import { trackAddToCart, trackStorePageView } from '@/lib/commerceAnalyticsClient';
 import {
   getProductPriceLabel,
   getPurchaseActionLabel,
@@ -543,7 +544,7 @@ const SplitProductPanel = ({
 interface TwoUpStoreShowcaseProps {
   products: [Product, Product];
   isMobile: boolean;
-  onAddProduct: (product: Product) => void;
+  onAddProduct: (product: Product, source: string) => void;
 }
 
 const TwoUpStoreShowcase = ({ products, isMobile, onAddProduct }: TwoUpStoreShowcaseProps) => {
@@ -565,13 +566,13 @@ const TwoUpStoreShowcase = ({ products, isMobile, onAddProduct }: TwoUpStoreShow
       <SplitProductPanel
         product={leftProduct}
         modelUrl={leftUrl}
-        onAdd={() => onAddProduct(leftProduct)}
+        onAdd={() => onAddProduct(leftProduct, 'store_two_up')}
       />
       <SplitProductPanel
         product={rightProduct}
         modelUrl={rightUrl}
         hasDesktopDivider
-        onAdd={() => onAddProduct(rightProduct)}
+        onAdd={() => onAddProduct(rightProduct, 'store_two_up')}
       />
     </div>
   );
@@ -590,6 +591,10 @@ export const StoreCarousel = ({ products }: StoreCarouselProps) => {
   const phaseRef = useRef<Phase>('idle');
   const pendingDelta = useRef<-1 | 1>(1);
   const descRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    trackStorePageView();
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -613,7 +618,7 @@ export const StoreCarousel = ({ products }: StoreCarouselProps) => {
   }, []);
 
   const addProductToCart = useCallback(
-    (product: Product) => {
+    (product: Product, source = 'store_carousel') => {
       if (!isProductPurchasable(product)) return;
       addItem({
         productId: product.id,
@@ -622,6 +627,11 @@ export const StoreCarousel = ({ products }: StoreCarouselProps) => {
         currency: product.currency,
         quantity: 1,
         type: product.type,
+      });
+      trackAddToCart({
+        productId: product.id,
+        quantity: 1,
+        source,
       });
     },
     [addItem],
@@ -676,7 +686,7 @@ export const StoreCarousel = ({ products }: StoreCarouselProps) => {
 
   const handleAdd = useCallback(() => {
     if (!currProduct) return;
-    addProductToCart(currProduct);
+    addProductToCart(currProduct, 'store_carousel');
   }, [addProductToCart, currProduct]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
