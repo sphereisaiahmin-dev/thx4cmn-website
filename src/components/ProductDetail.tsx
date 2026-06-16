@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 
 import { modelUrlsByProductId } from '@/components/productModelUrls';
 import type { Product } from '@/data/products';
 import { normalizeCheckoutQuantity } from '@/lib/checkout';
+import { trackAddToCart, trackProductDetailView } from '@/lib/commerceAnalyticsClient';
 import {
   getProductPriceLabel,
   getPurchaseActionLabel,
@@ -32,6 +33,10 @@ export const ProductDetail = ({ product }: ProductDetailProps) => {
   const modelUrl = modelUrlsByProductId[product.id];
   const isPurchasable = isProductPurchasable(product);
 
+  useEffect(() => {
+    trackProductDetailView(product.id);
+  }, [product.id]);
+
   const handleAdd = () => {
     if (!isPurchasable) return;
     addItem({
@@ -41,6 +46,11 @@ export const ProductDetail = ({ product }: ProductDetailProps) => {
       currency: product.currency,
       quantity,
       type: product.type,
+    });
+    trackAddToCart({
+      productId: product.id,
+      quantity,
+      source: 'product_detail',
     });
     router.push('/cart');
   };
