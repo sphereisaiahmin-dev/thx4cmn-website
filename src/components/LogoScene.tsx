@@ -7,10 +7,10 @@ import { Box3, MathUtils, PerspectiveCamera, type Group, Vector3 } from 'three';
 
 import { ThreeCanvas } from './ThreeCanvas';
 
-const LOGO_MODEL_VERSION = '2024-10-04';
-export const LOGO_MODEL_URL = `/api/3d/thx4cmnlogo.glb?v=${LOGO_MODEL_VERSION}`;
-export const HEADER_LOGO_MODEL_URL = `/api/3d/thx4cmnlogoheader.glb?v=${LOGO_MODEL_VERSION}`;
-const LOGO_SCALE = 2;
+const LOGO_MODEL_VERSION = '2026-06-21-logofix';
+export const LOGO_MODEL_URL = `/api/3d/logofix.glb?v=${LOGO_MODEL_VERSION}`;
+export const HEADER_LOGO_MODEL_URL = `/api/3d/logofix.glb?surface=header&v=${LOGO_MODEL_VERSION}`;
+const LOGO_SCALE = 0.39166;
 export const HEADER_LOGO_SCALE = LOGO_SCALE * 2;
 
 const TAU = Math.PI * 2;

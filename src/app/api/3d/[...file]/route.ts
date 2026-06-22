@@ -9,17 +9,24 @@ const allowedFiles = new Map<
   }
 >([
   [
+    'logofix.glb',
+    {
+      contentType: 'model/gltf-binary',
+      diskPath: ['logofix.glb'],
+    },
+  ],
+  [
     'thx4cmnlogo.glb',
     {
       contentType: 'model/gltf-binary',
-      diskPath: ['thx4cmnlogo.glb'],
+      diskPath: ['logofix.glb'],
     },
   ],
   [
     'thx4cmnlogoheader.glb',
     {
       contentType: 'model/gltf-binary',
-      diskPath: ['thx4cmnlogo.glb'],
+      diskPath: ['logofix.glb'],
     },
   ],
   [
