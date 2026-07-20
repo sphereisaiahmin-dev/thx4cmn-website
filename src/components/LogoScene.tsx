@@ -134,7 +134,7 @@ const computeWidthAnchoredScaleFactor = ({
   }
 
   if (canvasWidthPx <= 0 || canvasHeightPx <= 0 || !modelBoundsWidthWorld || modelBoundsWidthWorld <= 0) {
-    return 1;
+    return null;
   }
 
   if (!(camera instanceof PerspectiveCamera)) {
@@ -397,6 +397,34 @@ const LogoRig = ({ modelUrl, scale, fitMobileAspect, onDragStateChange }: LogoRi
   useFrame((_, delta) => {
     const group = groupRef.current;
     if (!group) return;
+
+    // A newly mounted canvas briefly has the browser's intrinsic 300x150 size
+    // before react-three-fiber's ResizeObserver receives the viewport width.
+    // Keep the home logo hidden during that window so a cached model can never
+    // flash at its desktop scale on a narrow mobile viewport.
+    const hasSettledHomeCanvasSize =
+      !fitMobileAspect ||
+      Math.abs(size.width - window.innerWidth) <= 1;
+    const responsiveScaleFactor = hasSettledHomeCanvasSize
+      ? computeWidthAnchoredScaleFactor({
+          fitMobileAspect,
+          canvasWidthPx: size.width,
+          canvasHeightPx: size.height,
+          modelBoundsWidthWorld: modelBoundsWidthRef.current,
+          modelScale: scale,
+          camera,
+          group,
+          groupWorldPosition: groupWorldPositionRef.current,
+          groupViewPosition: groupViewPositionRef.current,
+        })
+      : null;
+
+    if (responsiveScaleFactor === null) {
+      group.visible = false;
+      return;
+    }
+
+    group.visible = true;
 
     const now = performance.now();
     if (lastInteractionAtRef.current === 0) {
@@ -688,17 +716,6 @@ const LogoRig = ({ modelUrl, scale, fitMobileAspect, onDragStateChange }: LogoRi
     group.rotation.y = wrapAngle(renderedBasePose.rotationY + physicsRotationRef.current.y);
     group.rotation.z = wrapAngle(renderedBasePose.rotationZ + physicsRotationRef.current.z);
     group.position.y = renderedBasePose.positionY;
-    const responsiveScaleFactor = computeWidthAnchoredScaleFactor({
-      fitMobileAspect,
-      canvasWidthPx: size.width,
-      canvasHeightPx: size.height,
-      modelBoundsWidthWorld: modelBoundsWidthRef.current,
-      modelScale: scale,
-      camera,
-      group,
-      groupWorldPosition: groupWorldPositionRef.current,
-      groupViewPosition: groupViewPositionRef.current,
-    });
     group.scale.setScalar(scale * responsiveScaleFactor * scaleFactorRef.current);
   });
 
